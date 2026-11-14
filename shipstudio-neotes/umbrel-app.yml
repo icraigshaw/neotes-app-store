@@ -2,7 +2,7 @@ manifestVersion: 1
 id: shipstudio-neotes
 category: files
 name: Neotes
-version: "0.15.0"
+version: "0.16.0"
 tagline: Write, manage and publish notes
 description: >-
   A notetaking and journalling app with a publishing pipeline.
@@ -35,11 +35,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Branches and expressions are no longer listed a second time on the home
-  page and in the note sidebar: they read on as sections under their note.
-  Filtering by a kind such as Expressions still lists them on their own.
-  Opening a branch directly highlights its note in the sidebar, and the
-  random-note button picks from the notes as listed.
+  A wiki. The public site has a new Wiki page in its menu: topic pages
+  written from the published notes, linked to each other and to the notes
+  they draw on. Editors write and update it from Admin > Wiki, which needs
+  an Anthropic API key entered there; each update shows its rough cost
+  first. Drafts, private notes and redacted text are never sent.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store
 
