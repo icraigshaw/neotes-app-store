@@ -2,7 +2,7 @@ manifestVersion: 1
 id: shipstudio-neotes
 category: files
 name: Neotes
-version: "0.16.0"
+version: "0.17.0"
 tagline: Write, manage and publish notes
 description: >-
   A notetaking and journalling app with a publishing pipeline.
@@ -35,11 +35,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  A wiki. The public site has a new Wiki page in its menu: topic pages
-  written from the published notes, linked to each other and to the notes
-  they draw on. Editors write and update it from Admin > Wiki, which needs
-  an Anthropic API key entered there; each update shows its rough cost
-  first. Drafts, private notes and redacted text are never sent.
+  Steering the wiki, and exports. Editors can now comment on the wiki or on
+  any of its pages from Admin > Wiki; every comment is given to Claude on
+  each update and stays until removed. Guidance is a form of questions
+  (how many pages, how long, how deep), and Claude can read the notes and
+  ask its own. Admin > Import/Export downloads the archive as Markdown,
+  TextBundle, EPUB, PDF or a full backup, for every note or the published
+  ones only. The RSS feed has been removed.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store
 
@@ -49,8 +51,8 @@ environment:
     default: "http://umbrel.local:3000"
     note: >-
       Public origin of the published site. Set this to your Cloudflare Tunnel
-      hostname, e.g. https://notes.example.com, or canonical URLs, Open Graph
-      tags and feeds will all point at the wrong place.
+      hostname, e.g. https://notes.example.com, or canonical URLs and Open Graph
+      tags will point at the wrong place.
 
   - name: ADMIN_AUTH_MODE
     services: ["web"]

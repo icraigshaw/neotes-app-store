@@ -18,7 +18,7 @@ services:
   web:
     # Pinned by digest, not tag: umbrelOS caches aggressively, and a mutable
     # :latest makes "did my update actually deploy?" unanswerable.
-    image: ghcr.io/icraigshaw/neotes:0.16.0@sha256:82b462a42ead9de647f588b0a068ebabe011d7e5ccc73e050caa95763fc22a42
+    image: ghcr.io/icraigshaw/neotes:0.17.0@sha256:0bb8353394b21428cac751d8d6e5ed0b018f8120f42cb22a63a7f68d7d4b7462
     restart: on-failure
     stop_grace_period: 1m
     volumes:
@@ -26,7 +26,7 @@ services:
     environment:
       # --- Shown in the Umbrel app settings UI under "Suggested by this app" ---
       # Public origin of the published site. Must match the Cloudflare Tunnel
-      # hostname or canonical URLs and feeds will be wrong.
+      # hostname or canonical URLs will be wrong.
       NEOTES_SITE_URL: "http://umbrel.local:3000"
 
       # cf-access trusts Cloudflare Access in front of /admin. Set this to
