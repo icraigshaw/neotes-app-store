@@ -18,7 +18,7 @@ services:
   web:
     # Pinned by digest, not tag: umbrelOS caches aggressively, and a mutable
     # :latest makes "did my update actually deploy?" unanswerable.
-    image: ghcr.io/icraigshaw/neotes:0.17.0@sha256:0bb8353394b21428cac751d8d6e5ed0b018f8120f42cb22a63a7f68d7d4b7462
+    image: ghcr.io/icraigshaw/neotes:0.18.0@sha256:57037f8ffe644c1f9a4e78123ce31a7129bbf1e05325403972868ef2595d27c2
     restart: on-failure
     stop_grace_period: 1m
     volumes:

@@ -2,7 +2,7 @@ manifestVersion: 1
 id: shipstudio-neotes
 category: files
 name: Neotes
-version: "0.17.0"
+version: "0.18.0"
 tagline: Write, manage and publish notes
 description: >-
   A notetaking and journalling app with a publishing pipeline.
@@ -35,13 +35,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Steering the wiki, and exports. Editors can now comment on the wiki or on
-  any of its pages from Admin > Wiki; every comment is given to Claude on
-  each update and stays until removed. Guidance is a form of questions
-  (how many pages, how long, how deep), and Claude can read the notes and
-  ask its own. Admin > Import/Export downloads the archive as Markdown,
-  TextBundle, EPUB, PDF or a full backup, for every note or the published
-  ones only. The RSS feed has been removed.
+  Writing prompts, and a new look. Admin > Writing Prompts has Claude read
+  the notes and ask what they leave untold, for an autobiography and a
+  family history. Write a response on the prompt's own page, mark it final,
+  and send it to the Library as a draft note with its title, properties and
+  tags; the next set of prompts is written with your answers in hand. Prompts
+  use the Wiki's API key, and by default read the whole Library, drafts and
+  private notes included (there is a published-only switch). The app is now
+  set in serif type on warm paper colours throughout.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store
 
