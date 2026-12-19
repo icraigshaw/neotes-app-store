@@ -39,13 +39,23 @@ To update, bump `version` in `shipstudio-holyarrs/umbrel-app.yml` and the tag
 and digest in `shipstudio-holyarrs/docker-compose.yml`. Get the digest with
 `docker buildx imagetools inspect holyarrs/holyarrs:<version>`.
 
+### TopPaddock
+
+Agronomy and farm business CRM: paddock plans, programs, quotes, stock and
+deliveries. Runs with its own Postgres and built-in email + password sign-in,
+so it needs no Supabase project or email service. Point a Cloudflare Tunnel
+public hostname at `http://shipstudio-toppaddock_app_1:3000` for outside access.
+
+Image: `ghcr.io/icraigshaw/toppaddock`, pinned by digest.
+
 ## Notes
 
 This repository is public because umbrelOS clones community app stores
 anonymously — the Add dialog accepts a URL and no credentials. It holds nothing
 but the manifests; the application source is private.
 
-`shipstudio-neotes/` is generated from `deploy/umbrel-app-store/shipstudio-neotes/`
-in the Neotes repository, which remains its source of truth: edit it there.
+`shipstudio-neotes/` and `shipstudio-toppaddock/` are generated from
+`deploy/umbrel-app-store/<app>/` in the Neotes and TopPaddock repositories,
+which remain their source of truth: edit them there.
 Everything else (`umbrel-app-store.yml`, this README and the other apps) is
-edited here, and Neotes releases leave it alone.
+edited here, and Neotes and TopPaddock releases leave it alone.
