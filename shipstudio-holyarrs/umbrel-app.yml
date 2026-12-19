@@ -2,7 +2,7 @@ manifestVersion: 1
 id: shipstudio-holyarrs
 category: media
 name: HolyArrs
-version: "1.4.7"
+version: "1.4.7-1"
 tagline: Your whole media stack in one app
 description: >-
   HolyArrs is a self-hosted media manager that replaces a stack of separate apps.
@@ -18,7 +18,9 @@ description: >-
   /data/Downloads. Create media folders in the Files app, for example
   Media/Movies, Media/TV and Media/Music, and pick them in the setup wizard as
   /data/Media/Movies and so on.
-releaseNotes: ""
+releaseNotes: >-
+  Allows umbrel.local and trusts the Umbrel app proxy, so settings can be
+  saved when HolyArrs is opened at umbrel.local.
 developer: HolyArrs
 website: https://holyarrs.com
 dependencies: []

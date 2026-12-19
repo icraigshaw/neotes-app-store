@@ -22,6 +22,12 @@ services:
       UMASK: "002"
       # Umbrel handles updates by bumping the image tag in this file.
       HOLYARRS_UPDATES: "off"
+      # HolyArrs only saves settings when reached by IP, localhost or a name on
+      # this list, so the usual Umbrel address has to be allowed up front.
+      HOLYARRS_ALLOWED_HOSTS: umbrel.local
+      # Umbrel's app_proxy sits on umbrel_main_network. Trusting it gives
+      # HolyArrs real client addresses and makes the Secure cookie work.
+      HOLYARRS_TRUSTED_PROXIES: 10.21.0.0/16
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
       # Umbrel home folder (Downloads, plus any media folders made in Files).
