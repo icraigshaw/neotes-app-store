@@ -1,4 +1,4 @@
-# Shawry's App Store — Umbrel Community App Store
+# Shawry Ship Studio — Umbrel Community App Store
 
 Community app store for [Umbrel](https://umbrel.com). Contains app manifests
 only; no application source. The store id stays `shipstudio`, because every
