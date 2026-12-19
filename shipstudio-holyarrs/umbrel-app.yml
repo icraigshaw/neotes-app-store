@@ -1,0 +1,34 @@
+manifestVersion: 1
+id: shipstudio-holyarrs
+category: media
+name: HolyArrs
+version: "1.4.7"
+tagline: Your whole media stack in one app
+description: >-
+  HolyArrs is a self-hosted media manager that replaces a stack of separate apps.
+  It handles shows, movies, music, subtitles, requests and downloads from a single
+  container.
+
+
+  Point it at a downloader such as qBittorrent or Transmission and at sources such
+  as Prowlarr or Jackett. It can also import settings from Sonarr, Radarr and Lidarr.
+
+
+  Your Umbrel home folder is available inside HolyArrs at /data, so Downloads is at
+  /data/Downloads. Create media folders in the Files app, for example
+  Media/Movies, Media/TV and Media/Music, and pick them in the setup wizard as
+  /data/Media/Movies and so on.
+releaseNotes: ""
+developer: HolyArrs
+website: https://holyarrs.com
+dependencies: []
+repo: https://github.com/HolyArrs/HolyArrs
+support: https://community.holyarrs.com
+port: 6262
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Craig Shaw
+submission: https://github.com/icraigshaw/neotes-app-store
+icon: https://raw.githubusercontent.com/icraigshaw/neotes-app-store/main/shipstudio-holyarrs/icon.png

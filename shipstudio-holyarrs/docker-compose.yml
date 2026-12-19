@@ -1,0 +1,29 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: shipstudio-holyarrs_web_1
+      APP_PORT: 6262
+      # Keep Umbrel's login in front of HolyArrs. HolyArrs makes whoever opens it
+      # first the owner, so this stops anyone else on the LAN claiming it.
+      PROXY_AUTH_ADD: "true"
+
+  web:
+    image: holyarrs/holyarrs:1.4.7@sha256:3413d3351861ac59f62ed4430ffae76a6e59091bce9c2934f996e8094d85e1d1
+    # HolyArrs exits with status 75 to apply a restore, so it must be restarted.
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Etc/UTC
+      UMASK: "002"
+      # Umbrel handles updates by bumping the image tag in this file.
+      HOLYARRS_UPDATES: "off"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      # Umbrel home folder (Downloads, plus any media folders made in Files).
+      # One mount keeps downloads and media on one filesystem so imports are hardlinks.
+      - ${UMBREL_ROOT}/home:/data
