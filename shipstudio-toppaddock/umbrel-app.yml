@@ -2,7 +2,7 @@ manifestVersion: 1
 id: shipstudio-toppaddock
 category: finance
 name: TopPaddock
-version: "1.0.1"
+version: "1.1.0"
 tagline: Agronomy and farm business CRM
 description: >-
   TopPaddock, self-hosted: paddock plans, agronomy programs, quotes, stock and
@@ -12,8 +12,9 @@ description: >-
   Runs as the app plus its own Postgres database. On first open, the sign-in
   page asks you to create the admin account. People then sign in with an email
   and password that the App Admin sets from App Admin > Users, so there is no
-  Supabase project and no email service to set up. App Admin > Import data
-  brings everything across from the hosted TopPaddock.
+  Supabase project and no email service to set up. The database is backed up
+  every night, and App Admin > Backups downloads or restores any of the last
+  14.
 
 
   For access from outside your network, point a Cloudflare Tunnel public
@@ -32,10 +33,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Setup without a terminal. Open TopPaddock from your home network and the
-  sign-in page offers to create the admin account. Then App Admin > Import
-  data copies everything from the hosted TopPaddock; paste the database
-  connection string and click Import. Your password is kept through the
-  import.
+  Nightly backups. The database is backed up every night at about 2am, and
+  the last 14 are kept in the app's data, which Umbrel's own backups include.
+  App Admin > Backups lists them, takes one on demand, downloads any of them,
+  and restores one; a restore backs up the current data first, so it can be
+  undone. The one-off Supabase import page is gone now that the move is done,
+  along with everything left over from the hosted version.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store

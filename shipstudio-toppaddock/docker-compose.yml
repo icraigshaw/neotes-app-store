@@ -39,7 +39,7 @@ services:
     # Pinned by digest, not tag: umbrelOS caches aggressively, and a mutable
     # tag makes "did my update actually deploy?" unanswerable.
     # scripts/release.sh rewrites this line.
-    image: ghcr.io/icraigshaw/toppaddock:1.0.1@sha256:7fbf2c090214edc362555c9a3144f0d71b6399a8cc29e13309d1d754630fb2a5
+    image: ghcr.io/icraigshaw/toppaddock:1.1.0@sha256:fdf45c415c87d98c61c69a47f9b66b8494430d7134d8fefaf7951139c11c207a
     restart: on-failure
     stop_grace_period: 30s
     depends_on:
@@ -52,6 +52,12 @@ services:
       DB_POOL_MAX: "10"
       # Signs sign-in cookies. Changing it signs everyone out.
       SESSION_SECRET: ${APP_SHIPSTUDIO_TOPPADDOCK_SESSION_SECRET}
+    volumes:
+      # Nightly backups (App Admin -> Backups). Inside the app's data folder,
+      # so umbrelOS's own backups carry them off the box too. The .gitkeep
+      # makes the folder exist, owned by the umbrel user (uid 1000) — the same
+      # uid the app runs as, so it can write there.
+      - ${APP_DATA_DIR}/data/backups:/backups
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/healthz"]
       interval: 15s
