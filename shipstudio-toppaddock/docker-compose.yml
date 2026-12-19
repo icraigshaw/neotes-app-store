@@ -1,0 +1,61 @@
+version: "3.7"
+
+services:
+  # Umbrel's reverse proxy, serving the tile on the LAN (port 3480). Public
+  # access comes through your Cloudflare Tunnel, which should point straight at
+  # the app service: http://shipstudio-toppaddock_app_1:3000.
+  app_proxy:
+    environment:
+      APP_HOST: shipstudio-toppaddock_app_1
+      APP_PORT: 3000
+      # TopPaddock has its own sign-in, and the tunnel bypasses this proxy
+      # anyway, so the umbrelOS login would only make LAN users sign in twice.
+      PROXY_AUTH_ADD: "false"
+
+  postgres:
+    image: postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+    restart: on-failure
+    # Time to checkpoint instead of being killed into crash recovery on every
+    # stop or update.
+    stop_grace_period: 1m
+    environment:
+      POSTGRES_DB: toppaddock
+      POSTGRES_PASSWORD: ${APP_SHIPSTUDIO_TOPPADDOCK_DB_PASSWORD}
+      # A subdirectory of the mount: initdb refuses a directory holding any
+      # file, and the mount holds the .gitkeep that makes it exist.
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d toppaddock"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # No ports: reachable only on the Umbrel Docker network. Other apps share
+    # that network, which is why the password is derived per device.
+
+  app:
+    # Pinned by digest, not tag: umbrelOS caches aggressively, and a mutable
+    # tag makes "did my update actually deploy?" unanswerable.
+    # scripts/release.sh rewrites this line.
+    image: ghcr.io/icraigshaw/toppaddock:1.0.0@sha256:db8fc064a265dbdaac785ad782c764828eac762b4bf6c550cffe6cac9c364afb
+    restart: on-failure
+    stop_grace_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://postgres:${APP_SHIPSTUDIO_TOPPADDOCK_DB_PASSWORD}@shipstudio-toppaddock_postgres_1:5432/toppaddock
+      # One long-lived process talking to a local database.
+      DB_POOL_MAX: "10"
+      # Signs sign-in cookies. Changing it signs everyone out.
+      SESSION_SECRET: ${APP_SHIPSTUDIO_TOPPADDOCK_SESSION_SECRET}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      # Migrations run before the server listens.
+      start_period: 120s

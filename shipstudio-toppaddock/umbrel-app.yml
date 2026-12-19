@@ -1,0 +1,37 @@
+manifestVersion: 1
+id: shipstudio-toppaddock
+category: finance
+name: TopPaddock
+version: "1.0.0"
+tagline: Agronomy and farm business CRM
+description: >-
+  TopPaddock, self-hosted: paddock plans, agronomy programs, quotes, stock and
+  deliveries for farmers, agronomists and their suppliers.
+
+
+  Runs as the app plus its own Postgres database. People sign in with an email
+  and password that the App Admin sets from App Admin > Users, so there is no
+  Supabase project and no email service to set up.
+
+
+  For access from outside your network, point a Cloudflare Tunnel public
+  hostname at http://shipstudio-toppaddock_app_1:3000.
+developer: Craig Shaw
+website: https://github.com/icraigshaw/neotes-app-store
+dependencies: []
+repo: https://github.com/icraigshaw/neotes-app-store
+support: https://github.com/icraigshaw/neotes-app-store/issues
+port: 3480
+# Served from the public app store repo. PNG, not SVG: raw.githubusercontent.com
+# sends SVG as text/plain, which a browser will not render as an image.
+icon: https://raw.githubusercontent.com/icraigshaw/neotes-app-store/main/shipstudio-toppaddock/icon.png
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First Umbrel release. Sign-in is built in: after installing, run
+  set-password for your own email (see the app store README), then set
+  everyone else's password from App Admin > Users.
+submitter: Craig Shaw
+submission: https://github.com/icraigshaw/neotes-app-store
