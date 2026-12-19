@@ -39,7 +39,7 @@ services:
     # Pinned by digest, not tag: umbrelOS caches aggressively, and a mutable
     # tag makes "did my update actually deploy?" unanswerable.
     # scripts/release.sh rewrites this line.
-    image: ghcr.io/icraigshaw/toppaddock:1.0.0@sha256:db8fc064a265dbdaac785ad782c764828eac762b4bf6c550cffe6cac9c364afb
+    image: ghcr.io/icraigshaw/toppaddock:1.0.1@sha256:7fbf2c090214edc362555c9a3144f0d71b6399a8cc29e13309d1d754630fb2a5
     restart: on-failure
     stop_grace_period: 30s
     depends_on:

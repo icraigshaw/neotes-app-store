@@ -2,16 +2,18 @@ manifestVersion: 1
 id: shipstudio-toppaddock
 category: finance
 name: TopPaddock
-version: "1.0.0"
+version: "1.0.1"
 tagline: Agronomy and farm business CRM
 description: >-
   TopPaddock, self-hosted: paddock plans, agronomy programs, quotes, stock and
   deliveries for farmers, agronomists and their suppliers.
 
 
-  Runs as the app plus its own Postgres database. People sign in with an email
+  Runs as the app plus its own Postgres database. On first open, the sign-in
+  page asks you to create the admin account. People then sign in with an email
   and password that the App Admin sets from App Admin > Users, so there is no
-  Supabase project and no email service to set up.
+  Supabase project and no email service to set up. App Admin > Import data
+  brings everything across from the hosted TopPaddock.
 
 
   For access from outside your network, point a Cloudflare Tunnel public
@@ -30,8 +32,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  First Umbrel release. Sign-in is built in: after installing, run
-  set-password for your own email (see the app store README), then set
-  everyone else's password from App Admin > Users.
+  Setup without a terminal. Open TopPaddock from your home network and the
+  sign-in page offers to create the admin account. Then App Admin > Import
+  data copies everything from the hosted TopPaddock; paste the database
+  connection string and click Import. Your password is kept through the
+  import.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store
