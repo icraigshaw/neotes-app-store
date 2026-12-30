@@ -39,6 +39,21 @@ To update, bump `version` in `shipstudio-holyarrs/umbrel-app.yml` and the tag
 and digest in `shipstudio-holyarrs/docker-compose.yml`. Get the digest with
 `docker buildx imagetools inspect holyarrs/holyarrs:<version>`.
 
+### BookOrbit
+
+Library and reading platform for ebooks, comics and audiobooks, with its own
+Postgres. Packaged from the upstream
+[BookOrbit](https://github.com/bookorbit/bookorbit) image, unmodified.
+
+Image: `ghcr.io/bookorbit/bookorbit`, pinned by digest. On first run it asks for
+a setup token: use the default password Umbrel shows for the app. Books live in
+`Media/Books` in the Files app and appear in BookOrbit as `/books`. The umbrelOS
+login is off for this app, so Kobo, KOReader and mobile apps can connect.
+
+To update, bump `version` in `shipstudio-bookorbit/umbrel-app.yml` and the tag
+and digest in `shipstudio-bookorbit/docker-compose.yml`. Keep the database image
+on `pg18-trixie`.
+
 ### TopPaddock
 
 Agronomy and farm business CRM: paddock plans, programs, quotes, stock and

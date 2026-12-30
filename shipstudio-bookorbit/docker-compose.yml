@@ -1,0 +1,87 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: shipstudio-bookorbit_app_1
+      APP_PORT: 3000
+      # BookOrbit has its own sign-in, and Kobo, KOReader, OPDS and the mobile
+      # apps can't get past the umbrelOS login. First-run setup needs the token
+      # below, so nobody else on the network can claim the admin account.
+      PROXY_AUTH_ADD: "false"
+
+  app:
+    image: ghcr.io/bookorbit/bookorbit:3.14.0@sha256:7311c33f36776d505b85e865b7a79e34590bfc9bdba1c02e2b87ee817ea067e4
+    restart: on-failure
+    init: true
+    stop_grace_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Etc/UTC
+      POSTGRES_HOST: shipstudio-bookorbit_postgres_1
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: ${APP_SHIPSTUDIO_BOOKORBIT_DB_PASSWORD}
+      POSTGRES_DB: bookorbit
+      # Signs sign-in tokens. Changing it signs everyone out.
+      JWT_SECRET: ${APP_SHIPSTUDIO_BOOKORBIT_JWT_SECRET}
+      # Umbrel shows APP_PASSWORD as the app's default password.
+      SETUP_BOOTSTRAP_TOKEN: ${APP_PASSWORD}
+      # Both are needed: without CLIENT_URL, live updates only accept
+      # BookOrbit's development address.
+      APP_URL: http://${DEVICE_DOMAIN_NAME}:3490
+      CLIENT_URL: http://${DEVICE_DOMAIN_NAME}:3490
+      # Start the folder picker at the books instead of the container's root.
+      LIBRARY_BROWSE_ROOT: /books
+      # These encrypt credentials saved in BookOrbit's settings. Changing one
+      # makes whatever it encrypted unreadable.
+      EMAIL_ENCRYPTION_KEY: ${APP_SHIPSTUDIO_BOOKORBIT_EMAIL_KEY}
+      MIGRATION_ENCRYPTION_KEY: ${APP_SHIPSTUDIO_BOOKORBIT_MIGRATION_KEY}
+      BOOK_REQUEST_ENCRYPTION_KEY: ${APP_SHIPSTUDIO_BOOKORBIT_REQUEST_KEY}
+      AI_ENCRYPTION_KEY: ${APP_SHIPSTUDIO_BOOKORBIT_AI_KEY}
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/data
+      # In the Umbrel home folder, so books survive an uninstall. Created by
+      # hooks/pre-start.
+      - ${UMBREL_ROOT}/home/Media/Books:/books
+    # Hardening below matches BookOrbit's own compose file.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+
+  postgres:
+    # Stay on pg18-trixie when updating. Another Postgres major version can't
+    # read this data, and another Debian release can break text indexes.
+    image: pgvector/pgvector:1.0.0-pg18-trixie@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: ${APP_SHIPSTUDIO_BOOKORBIT_DB_PASSWORD}
+      POSTGRES_DB: bookorbit
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookorbit -d bookorbit"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s

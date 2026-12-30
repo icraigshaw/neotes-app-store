@@ -1,0 +1,73 @@
+manifestVersion: 1.1
+id: shipstudio-bookorbit
+storage:
+  dataRoot: data
+folderAccess:
+  - id: books
+    name: Books
+    note: >-
+      Your ebooks, comics and audiobooks. Appears in BookOrbit as /books.
+      Defaults to Media/Books in Files.
+    mounts:
+      - service: app
+        targetPath: /books
+environment:
+  - name: APP_URL
+    services:
+      - app
+    default: http://umbrel.local:3490
+    note: >-
+      The address you open BookOrbit at. Used in password reset links, single
+      sign-on and Kobo sync. Change it if you use a Tailscale or tunnel address,
+      and set CLIENT_URL to the same value.
+  - name: CLIENT_URL
+    services:
+      - app
+    default: http://umbrel.local:3490
+    note: Keep this the same as APP_URL.
+  - name: TZ
+    services:
+      - app
+    default: Etc/UTC
+    note: Your time zone, for example Australia/Sydney.
+category: media
+name: BookOrbit
+version: "3.14.0"
+tagline: Your own library for ebooks, comics and audiobooks
+description: >-
+  First run: BookOrbit asks for a setup token. Use the default password that
+  Umbrel shows for this app, then create your own admin account. The token is
+  only needed once.
+
+
+  BookOrbit is a self-hosted library and reading platform for ebooks, PDFs,
+  comics and audiobooks. Read in the browser, keep your progress in sync, and
+  give each person their own account. It works with Kobo, KOReader and OPDS
+  readers.
+
+
+  Put your books in Media/Books in the Files app. The folder is created for you.
+  When BookOrbit asks for a library folder, choose /books or a folder inside it.
+  Your books are kept separate from the app, so uninstalling BookOrbit leaves
+  them in place.
+
+
+  BookOrbit uses its own sign-in instead of the umbrelOS login, because
+  e-readers and mobile apps can't get past the umbrelOS login page.
+
+
+  Optional text-to-speech and read-aloud services are not included.
+releaseNotes: ""
+developer: BookOrbit
+website: https://bookorbit.app
+dependencies: []
+repo: https://github.com/bookorbit/bookorbit
+support: https://github.com/icraigshaw/neotes-app-store/issues
+port: 3490
+gallery: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+submitter: Craig Shaw
+submission: https://github.com/icraigshaw/neotes-app-store
+icon: https://raw.githubusercontent.com/icraigshaw/neotes-app-store/main/shipstudio-bookorbit/icon.png

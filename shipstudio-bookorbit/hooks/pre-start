@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Docker creates a missing bind mount folder as root, but BookOrbit runs as
+# 1000:1000 and needs to write there for uploads and metadata edits. Create
+# Media/Books first, and hand over a root-owned Books folder (never its contents).
+home="${UMBREL_ROOT}/home"
+[[ -d "${home}" ]] || exit 0
+
+for path in "${home}/Media" "${home}/Media/Books"; do
+  if [[ ! -e "${path}" && ! -L "${path}" ]]; then
+    mkdir "${path}"
+    chown 1000:1000 "${path}"
+  fi
+done
+
+books="${home}/Media/Books"
+if [[ -d "${books}" && ! -L "${books}" && "$(stat -c %u "${books}")" == "0" ]]; then
+  chown 1000:1000 "${books}"
+fi
