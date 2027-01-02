@@ -63,14 +63,24 @@ public hostname at `http://shipstudio-toppaddock_app_1:3000` for outside access.
 
 Image: `ghcr.io/icraigshaw/toppaddock`, pinned by digest.
 
+### Lattice
+
+Documents and data in one workspace: import product, client and sales files,
+link them in a data model, and keep rows whose codes aren't recognised yet. Runs
+with its own Postgres, daily backups, and email + password sign-in. Point a
+Cloudflare Tunnel public hostname at `http://shipstudio-lattice_app_1:3000` for
+outside access.
+
+Image: `ghcr.io/icraigshaw/lattice`, pinned by digest.
+
 ## Notes
 
 This repository is public because umbrelOS clones community app stores
 anonymously — the Add dialog accepts a URL and no credentials. It holds nothing
 but the manifests; the application source is private.
 
-`shipstudio-neotes/` and `shipstudio-toppaddock/` are generated from
-`deploy/umbrel-app-store/<app>/` in the Neotes and TopPaddock repositories,
-which remain their source of truth: edit them there.
+`shipstudio-neotes/`, `shipstudio-toppaddock/` and `shipstudio-lattice/` are
+generated from `deploy/umbrel-app-store/<app>/` in the Neotes, TopPaddock and
+Lattice repositories, which remain their source of truth: edit them there.
 Everything else (`umbrel-app-store.yml`, this README and the other apps) is
-edited here, and Neotes and TopPaddock releases leave it alone.
+edited here, and Neotes, TopPaddock and Lattice releases leave it alone.
