@@ -2,7 +2,7 @@ manifestVersion: 1
 id: shipstudio-lattice
 category: files
 name: Lattice
-version: "0.5.0"
+version: "0.6.0"
 tagline: Your data and documents in one workspace
 description: >-
   Import product, client and sales files, link them in a visual data model, and
@@ -30,13 +30,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Measures: name a total once, such as margin, and it's worked out again for
-  whatever is showing. A percentage is right for one client, one month or
-  everything.
+  Sharing: give clients or staff a role that shows only some of Lattice. Choose
+  the tables, rows, columns and measures, and what can be changed. Anything you
+  don't share stays hidden, including whatever you add later.
 
 
-  Show measures on a page as figures or a summary table, split by client,
-  category, month or financial year, or put one at the bottom of a table's
-  column. Page slicers narrow them too.
+  Choose which clients each person looks after, and sales and other linked
+  tables follow. Share pages to read, and check what someone sees by looking at
+  Lattice as they do.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store

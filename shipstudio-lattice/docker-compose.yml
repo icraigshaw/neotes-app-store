@@ -31,7 +31,7 @@ services:
 
   app:
     # Pinned by digest. scripts/release.sh rewrites this line.
-    image: ghcr.io/icraigshaw/lattice:0.5.0@sha256:4ecfe236c16beb954b745f2ac387d95b5ff146318458570dfc676642980aab07
+    image: ghcr.io/icraigshaw/lattice:0.6.0@sha256:ff8368f1ac3cfc9c4318702b899dff4a1e53e1e34a08f2af98fd6ed9bed310b0
     restart: on-failure
     stop_grace_period: 30s
     depends_on:
