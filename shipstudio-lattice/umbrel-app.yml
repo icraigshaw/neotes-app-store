@@ -2,13 +2,13 @@ manifestVersion: 1
 id: shipstudio-lattice
 category: files
 name: Lattice
-version: "0.4.0"
+version: "0.5.0"
 tagline: Your data and documents in one workspace
 description: >-
   Import product, client and sales files, link them in a visual data model, and
   keep every row even when its code isn't recognised yet. Narrow any table with
-  slicers, save the result as a view, and add columns worked out by formulas.
-  Write pages with those tables live inside them.
+  slicers, save the result as a view, and add columns and totals worked out by
+  formulas. Write pages with those tables and totals live inside them.
 
 
   On first open, create the admin account from your own network. Then add your
@@ -30,11 +30,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Pages: write documents with live tables in them. Press / to add a table, a
-  heading, a list or a link to another page. Several people can write at once.
+  Measures: name a total once, such as margin, and it's worked out again for
+  whatever is showing. A percentage is right for one client, one month or
+  everything.
 
 
-  Page slicers: one slicer narrows every table on the page that it can reach.
-  What you choose is only for you, until you save it for everyone.
+  Show measures on a page as figures or a summary table, split by client,
+  category, month or financial year, or put one at the bottom of a table's
+  column. Page slicers narrow them too.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store
