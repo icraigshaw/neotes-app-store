@@ -2,12 +2,12 @@ manifestVersion: 1
 id: shipstudio-lattice
 category: files
 name: Lattice
-version: "0.2.0"
+version: "0.3.0"
 tagline: Your data and documents in one workspace
 description: >-
   Import product, client and sales files, link them in a visual data model, and
   keep every row even when its code isn't recognised yet. Narrow any table with
-  slicers, and save the result as a view.
+  slicers, save the result as a view, and add columns worked out by formulas.
 
 
   On first open, create the admin account from your own network. Then add your
@@ -29,14 +29,13 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Slicers: narrow a table by any of its columns, or by anything in the tables it
-  links to. Each slicer shows only what fits the others.
+  Formulas: add a column that works itself out from its row, from linked tables,
+  or from another table's totals, such as each client's sales this year.
+  Suggestions and real answers appear as you type.
 
 
-  Saved views: keep slicers, search, sort and hidden columns as a tab, shared
-  with everyone or private to you.
-
-
-  Exports can now hold just the rows and columns showing.
+  Date ranges: name a period once, fixed or moving with today, and use it in
+  slicers and formulas. Check the financial year and time zone under Date ranges
+  after updating.
 submitter: Craig Shaw
 submission: https://github.com/icraigshaw/neotes-app-store
