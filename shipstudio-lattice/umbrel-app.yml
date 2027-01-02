@@ -1,0 +1,32 @@
+manifestVersion: 1
+id: shipstudio-lattice
+category: files
+name: Lattice
+version: "0.1.0"
+tagline: Your data and documents in one workspace
+description: >-
+  Import product, client and sales files, link them in a visual data model, and
+  keep every row even when its code isn't recognised yet.
+
+
+  On first open, create the admin account from your own network. Then add your
+  staff under People. The database is backed up every day, and the last 14
+  backups are kept in the app's data folder.
+
+
+  For access from outside your network, point a Cloudflare Tunnel public
+  hostname at http://shipstudio-lattice_app_1:3000.
+developer: Craig Shaw
+website: https://github.com/icraigshaw/neotes-app-store
+dependencies: []
+repo: https://github.com/icraigshaw/neotes-app-store
+support: https://github.com/icraigshaw/neotes-app-store/issues
+port: 3470
+icon: https://raw.githubusercontent.com/icraigshaw/neotes-app-store/main/shipstudio-lattice/icon.png
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: First release.
+submitter: Craig Shaw
+submission: https://github.com/icraigshaw/neotes-app-store

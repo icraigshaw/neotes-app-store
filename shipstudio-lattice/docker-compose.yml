@@ -1,0 +1,49 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: shipstudio-lattice_app_1
+      APP_PORT: 3000
+      # Lattice has its own sign-in, and a Cloudflare Tunnel bypasses this proxy.
+      PROXY_AUTH_ADD: "false"
+
+  postgres:
+    # Stay on major version 17: another major can't read this data, and the
+    # app image's pg_dump has to match.
+    image: postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+    restart: on-failure
+    stop_grace_period: 1m
+    # Large imports sort and hash in parallel; Docker's 64 MB default is too small.
+    shm_size: 512m
+    environment:
+      POSTGRES_DB: lattice
+      POSTGRES_PASSWORD: ${APP_SHIPSTUDIO_LATTICE_DB_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lattice"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    # Pinned by digest. scripts/release.sh rewrites this line.
+    image: ghcr.io/icraigshaw/lattice:0.1.0@sha256:a1075c9d9eacaac3e50fc0da5fff884c941afa313fd330cdc2f73547646065c9
+    restart: on-failure
+    stop_grace_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:${APP_SHIPSTUDIO_LATTICE_DB_PASSWORD}@shipstudio-lattice_postgres_1:5432/lattice
+    volumes:
+      - ${APP_DATA_DIR}/data/backups:/backups
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
